@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>{{ 'Edit Client' if client else 'Add Client' }}</h1>
+  <form method="post">
+    <div class="grid">
+      <div>
+        <label>Business Name</label>
+        <input name="business_name" required value="{{ client.business_name if client else '' }}" />
+      </div>
+      <div>
+        <label>EIN (xx-xxxxxxx)</label>
+        <input name="ein" required value="{{ client.ein if client else '' }}" />
+      </div>
+      <div>
+        <label>Quarter</label>
+        <select name="quarter">
+          {% for q in ['1','2','3','4'] %}
+            <option value="{{ q }}" {% if client and client.quarter == q %}selected{% endif %}>{{ q }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div>
+        <label>Year</label>
+        <input name="year" type="number" min="2020" max="2100" required value="{{ client.year if client else 2026 }}" />
+      </div>
+      <div>
+        <label>Line 2: Wages, tips, and other compensation</label>
+        <input name="wages_tips" type="number" step="0.01" required value="{{ client.wages_tips if client else '0.00' }}" />
+      </div>
+      <div>
+        <label>Line 3: Federal income tax withheld</label>
+        <input name="federal_withholding" type="number" step="0.01" required value="{{ client.federal_withholding if client else '0.00' }}" />
+      </div>
+      <div>
+        <label>Line 5a: Taxable social security wages</label>
+        <input name="social_security_wages" type="number" step="0.01" required value="{{ client.social_security_wages if client else '0.00' }}" />
+      </div>
+      <div>
+        <label>Line 5b: Taxable social security tips</label>
+        <input name="taxable_social_security_tips" type="number" step="0.01" required value="{{ client.taxable_social_security_tips if client else '0.00' }}" />
+      </div>
+      <div>
+        <label>Line 5c: Taxable Medicare wages & tips</label>
+        <input name="medicare_wages" type="number" step="0.01" required value="{{ client.medicare_wages if client else '0.00' }}" />
+      </div>
+      <div>
+        <label>Line 8: Current quarter adjustments</label>
+        <input name="adjustments" type="number" step="0.01" required value="{{ client.adjustments if client else '0.00' }}" />
+      </div>
+      <div>
+        <label>Line 13: Total deposits for this quarter</label>
+        <input name="deposits" type="number" step="0.01" required value="{{ client.deposits if client else '0.00' }}" />
+      </div>
+    </div>
+    <button class="btn" type="submit">Save Client 941 Data</button>
+  </form>
+{% endblock %}
