@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>941 Review: {{ client.business_name }}</h1>
+  <p><strong>EIN:</strong> {{ client.ein }} | <strong>Period:</strong> Q{{ client.quarter }} {{ client.year }}</p>
+
+  <table>
+    <tr><th>Line</th><th>Description</th><th>Amount</th></tr>
+    <tr><td>2</td><td>Wages, tips, and other compensation</td><td>${{ results.line_2_wages_tips }}</td></tr>
+    <tr><td>3</td><td>Federal income tax withheld</td><td>${{ results.line_3_withholding }}</td></tr>
+    <tr><td>5a</td><td>Taxable social security wages</td><td>${{ results.line_5a_social_security_wages }}</td></tr>
+    <tr><td>5a tax</td><td>Social security tax (12.4%)</td><td>${{ results.line_5a_tax }}</td></tr>
+    <tr><td>5b</td><td>Taxable social security tips</td><td>${{ results.line_5b_social_security_tips }}</td></tr>
+    <tr><td>5b tax</td><td>Social security tips tax (12.4%)</td><td>${{ results.line_5b_tax }}</td></tr>
+    <tr><td>5c</td><td>Taxable Medicare wages/tips</td><td>${{ results.line_5c_medicare_wages }}</td></tr>
+    <tr><td>5c tax</td><td>Medicare tax (2.9%)</td><td>${{ results.line_5c_tax }}</td></tr>
+    <tr><td>6</td><td>Total taxes before adjustments</td><td>${{ results.line_6_total_taxes_before_adjustments }}</td></tr>
+    <tr><td>8</td><td>Adjustments</td><td>${{ results.line_8_adjustments }}</td></tr>
+    <tr><td>10</td><td>Total taxes after adjustments</td><td>${{ results.line_10_total_taxes_after_adjustments }}</td></tr>
+    <tr><td>13</td><td>Deposits</td><td>${{ results.line_13_deposits }}</td></tr>
+    <tr><td>14</td><td>Balance due</td><td>${{ results.line_14_balance_due }}</td></tr>
+    <tr><td>15</td><td>Overpayment</td><td>${{ results.line_15_overpayment }}</td></tr>
+  </table>
+{% endblock %}
